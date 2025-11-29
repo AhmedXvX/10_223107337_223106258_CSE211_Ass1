@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register for EduConnect courses. Join our community of learners today.">
+    <meta name="keywords" content="registration, sign up, enroll, courses, education">
+    <meta name="author" content="Antigravity AI">
+    <title>Registration - EduConnect</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>EduConnect</h1>
+                <p>Empowering Your Future</p>
+            </div>
+            <!-- Primary Navigation -->
+            <nav id="main-navigation" role="navigation">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="course-catalog.html">Course Catalog</a></li>
+                    <li><a href="student-dashboard.html">Student Dashboard</a></li>
+                    <li><a href="registration.html">Registration</a></li>
+                    <li><a href="contact.html">Contact Me</a></li>
+                    <li><a href="https://www.gu.edu.eg/" target="_blank" rel="noopener noreferrer">Galala University</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb">
+        <div class="container">
+            Home &gt; Registration
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <header>
+            <h2>Student Registration</h2>
+            <p>Please fill out the form below to register for the upcoming semester.</p>
+        </header>
+
+        <form action="thank.html" method="get" name="registrationForm" id="registrationForm">
+
+            <!-- Hidden Fields -->
+            <input type="hidden" name="form_version" value="1.0">
+            <input type="hidden" name="submission_date" value="2025-11-27">
+            <input type="hidden" name="user_agent" value="Browser">
+
+            <!-- Section 1: Personal Information -->
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" required minlength="2" maxlength="100"
+                    autocomplete="name">
+
+                <label for="studentID">Student ID (9 digits):</label>
+                <input type="text" id="studentID" name="studentID" required pattern="\d{9}"
+                    title="Student ID must be exactly 9 digits">
+
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required autocomplete="email">
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required minlength="8">
+
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required minlength="8">
+
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required max="2007-11-27"
+                    title="You must be at least 18 years old.">
+
+                <fieldset>
+                    <legend>Gender</legend>
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                    <label><input type="radio" name="gender" value="other"> Other</label>
+                </fieldset>
+
+                <label for="profilePhoto">Profile Photo:</label>
+                <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*">
+            </fieldset>
+
+            <!-- Section 2: Academic Information -->
+            <fieldset>
+                <legend>Academic Information</legend>
+
+                <fieldset>
+                    <legend>Degree Level</legend>
+                    <label><input type="radio" name="degree" value="undergraduate" required> Undergraduate</label>
+                    <label><input type="radio" name="degree" value="graduate"> Graduate</label>
+                    <label><input type="radio" name="degree" value="phd"> PhD</label>
+                </fieldset>
+
+                <label for="major">Major/Department:</label>
+                <select id="major" name="major" required>
+                    <option value="">-- Select Major --</option>
+                    <optgroup label="Engineering">
+                        <option value="cs">Computer Science</option>
+                        <option value="ee">Electrical Engineering</option>
+                        <option value="me">Mechanical Engineering</option>
+                    </optgroup>
+                    <optgroup label="Business">
+                        <option value="ba">Business Administration</option>
+                        <option value="fin">Finance</option>
+                        <option value="mkt">Marketing</option>
+                    </optgroup>
+                </select>
+
+                <label for="semester">Current Semester (1-12):</label>
+                <input type="number" id="semester" name="semester" min="1" max="12" required>
+
+                <label for="gpa">GPA (0-4.0):</label>
+                <input type="number" id="gpa" name="gpa" min="0" max="4" step="0.01">
+
+                <fieldset>
+                    <legend>Previous Programming Experience</legend>
+                    <label><input type="checkbox" name="experience" value="python"> Python</label>
+                    <label><input type="checkbox" name="experience" value="java"> Java</label>
+                    <label><input type="checkbox" name="experience" value="cpp"> C++</label>
+                    <label><input type="checkbox" name="experience" value="web"> Web Dev</label>
+                </fieldset>
+            </fieldset>
+
+            <!-- Section 3: Course Preferences -->
+            <fieldset>
+                <legend>Course Preferences</legend>
+
+                <fieldset>
+                    <legend>Preferred Learning Mode</legend>
+                    <label><input type="radio" name="mode" value="online" required> Online</label>
+                    <label><input type="radio" name="mode" value="hybrid"> Hybrid</label>
+                    <label><input type="radio" name="mode" value="onsite"> On-site</label>
+                </fieldset>
+
+                <label for="categories">Course Categories of Interest:</label>
+                <select id="categories" name="categories" multiple size="4">
+                    <option value="tech">Technology</option>
+                    <option value="biz">Business</option>
+                    <option value="art">Arts</option>
+                    <option value="sci">Science</option>
+                </select>
+
+                <label for="schedule">Preferred Class Schedule:</label>
+                <select id="schedule" name="schedule">
+                    <option value="morning">Morning</option>
+                    <option value="afternoon">Afternoon</option>
+                    <option value="evening">Evening</option>
+                    <option value="weekend">Weekend</option>
+                </select>
+
+                <label for="primaryCourse">Primary Course:</label>
+                <select id="primaryCourse" name="primaryCourse" required>
+                    <option value="">-- Select Course --</option>
+                    <optgroup label="Level 100">
+                        <option value="cs101">CS101 - Intro to CS</option>
+                        <option value="math101">MATH101 - Calculus I</option>
+                    </optgroup>
+                    <optgroup label="Level 200">
+                        <option value="cs201">CS201 - Data Structures</option>
+                        <option value="phy201">PHY201 - Physics II</option>
+                    </optgroup>
+                </select>
+
+                <label for="altCourses">Alternative Courses (Optional):</label>
+                <select id="altCourses" name="altCourses" multiple size="3">
+                    <option value="cs102">CS102 - Intro to Programming</option>
+                    <option value="eng101">ENG101 - English Comp</option>
+                    <option value="hist101">HIST101 - World History</option>
+                </select>
+            </fieldset>
+
+            <!-- Section 4: Additional Information -->
+            <fieldset>
+                <legend>Additional Information</legend>
+
+                <label for="referral">How did you hear about us?</label>
+                <select id="referral" name="referral">
+                    <option value="social">Social Media</option>
+                    <option value="friend">Friend/Family</option>
+                    <option value="search">Search Engine</option>
+                    <option value="ad">Advertisement</option>
+                </select>
+
+                <label for="specialReq">Special Requirements:</label>
+                <textarea id="specialReq" name="specialReq" rows="4" maxlength="500"></textarea>
+                <small>Max 500 characters.</small>
+
+                <label for="goals">Learning Goals:</label>
+                <textarea id="goals" name="goals" rows="4"></textarea>
+            </fieldset>
+
+            <!-- Section 5: Terms & Conditions -->
+            <fieldset>
+                <legend>Terms & Conditions</legend>
+
+                <label>
+                    <input type="checkbox" name="terms" required>
+                    I agree to the Terms of Service.
+                </label>
+                <br>
+                <label>
+                    <input type="checkbox" name="privacy" required>
+                    I agree to the Privacy Policy.
+                </label>
+                <br>
+                <label>
+                    <input type="checkbox" name="newsletter">
+                    Subscribe to our newsletter.
+                </label>
+                <br>
+                <label>
+                    <input type="checkbox" name="marketing">
+                    I agree to receive marketing communications.
+                </label>
+            </fieldset>
+
+            <!-- Form Controls -->
+            <div class="form-controls">
+                <input type="submit" id="submitBtn" value="Register Now">
+                <input type="reset" id="resetBtn" value="Reset Form">
+                <button type="button" id="saveDraftBtn">Save Draft</button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About Us</a> |
+                <a href="contact.html">Contact</a> |
+                <a href="#">Privacy Policy</a> |
+                <a href="#">Terms of Service</a>
+            </div>
+
+            <div class="contact-email">
+                <p>Email us: <a href="mailto:info@educonnect.com">info@educonnect.com</a></p>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.twitter.com" target="_blank" rel="noopener">Twitter</a>
+            </div>
+
+            <p>&copy; 2025 EduConnect. All rights reserved.</p>
+            <p>Last Updated: <time datetime="2025-11-27">November 27, 2025</time></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

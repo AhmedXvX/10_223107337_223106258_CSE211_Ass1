@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Result of your calculation.">
+    <meta name="keywords" content="calculator, result, math">
+    <meta name="author" content="Antigravity AI">
+    <title>Calculation Result - EduConnect</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>EduConnect</h1>
+                <p>Empowering Your Future</p>
+            </div>
+            <!-- Primary Navigation -->
+            <nav id="main-navigation" role="navigation">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="course-catalog.html">Course Catalog</a></li>
+                    <li><a href="student-dashboard.html">Student Dashboard</a></li>
+                    <li><a href="registration.html">Registration</a></li>
+                    <li><a href="contact.html">Contact Me</a></li>
+                    <li><a href="https://www.gu.edu.eg/" target="_blank" rel="noopener noreferrer">Galala University</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb">
+        <div class="container">
+            Home &gt; Calculator &gt; Result
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container text-center">
+
+        <h1>Calculation Result</h1>
+
+        <section>
+            <h2>Your Calculation:</h2>
+            <dl id="calc-details"
+                style="display: inline-block; text-align: left; border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+                <dt>First Number</dt>
+                <dd id="res-num1">-</dd>
+
+                <dt>Operation</dt>
+                <dd id="res-op">-</dd>
+
+                <dt>Second Number</dt>
+                <dd id="res-num2">-</dd>
+
+                <dt style="font-size: 1.2em; font-weight: bold; margin-top: 10px;">Result</dt>
+                <dd id="res-final" style="font-size: 1.5em; color: var(--secondary-color); font-weight: bold;">-</dd>
+            </dl>
+        </section>
+
+        <div class="action-links" style="margin-top: 30px;">
+            <a href="calculator.html" class="button">Calculate Another</a>
+            <a href="../index.html" class="button">Return to Homepage</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About Us</a> |
+                <a href="contact.html">Contact</a> |
+                <a href="#">Privacy Policy</a> |
+                <a href="#">Terms of Service</a>
+            </div>
+
+            <div class="contact-email">
+                <p>Email us: <a href="mailto:info@educonnect.com">info@educonnect.com</a></p>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.twitter.com" target="_blank" rel="noopener">Twitter</a>
+            </div>
+
+            <p>&copy; 2025 EduConnect. All rights reserved.</p>
+            <p>Last Updated: <time datetime="2025-11-27">November 27, 2025</time></p>
+        </div>
+    </footer>
+
+    <script>
+        // Script to perform calculation based on URL params
+        document.addEventListener('DOMContentLoaded', function () {
+            const params = new URLSearchParams(window.location.search);
+            const num1 = parseFloat(params.get('num1'));
+            const num2 = parseFloat(params.get('num2'));
+            const op = params.get('operation');
+
+            let result = 'Invalid Input';
+            let opSymbol = '?';
+
+            if (!isNaN(num1)) {
+                switch (op) {
+                    case 'add':
+                        result = num1 + (isNaN(num2) ? 0 : num2);
+                        opSymbol = '+';
+                        break;
+                    case 'sub':
+                        result = num1 - (isNaN(num2) ? 0 : num2);
+                        opSymbol = '-';
+                        break;
+                    case 'mul':
+                        result = num1 * (isNaN(num2) ? 1 : num2);
+                        opSymbol = '×';
+                        break;
+                    case 'div':
+                        result = num1 / (isNaN(num2) ? 1 : num2);
+                        opSymbol = '÷';
+                        break;
+                    case 'pow':
+                        result = Math.pow(num1, (isNaN(num2) ? 1 : num2));
+                        opSymbol = '^';
+                        break;
+                    case 'sqrt':
+                        result = Math.sqrt(num1);
+                        opSymbol = '√';
+                        document.getElementById('res-num2').parentElement.style.display = 'none'; // Hide second number for unary op
+                        break;
+                    case 'perc':
+                        result = num1 / 100;
+                        opSymbol = '%';
+                        document.getElementById('res-num2').parentElement.style.display = 'none';
+                        break;
+                }
+            }
+
+            document.getElementById('res-num1').textContent = num1;
+            document.getElementById('res-op').textContent = opSymbol;
+            if (op !== 'sqrt' && op !== 'perc') {
+                document.getElementById('res-num2').textContent = num2;
+            } else {
+                // Hide the second number label and value for unary ops
+                const dds = document.querySelectorAll('#calc-details dd');
+                const dts = document.querySelectorAll('#calc-details dt');
+                // num2 is at index 2 (0-based)
+                dts[2].style.display = 'none';
+                dds[2].style.display = 'none';
+            }
+            document.getElementById('res-final').textContent = result;
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Scientific Calculator tool for students.">
+    <meta name="keywords" content="calculator, scientific, math, tool">
+    <meta name="author" content="Antigravity AI">
+    <title>Calculator - EduConnect</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .calculator-grid button,
+        .calculator-grid input[type="submit"],
+        .calculator-grid input[type="reset"] {
+            padding: 15px;
+            font-size: 1.2em;
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .span-4 {
+            grid-column: span 4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>EduConnect</h1>
+                <p>Empowering Your Future</p>
+            </div>
+            <!-- Primary Navigation -->
+            <nav id="main-navigation" role="navigation">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="course-catalog.html">Course Catalog</a></li>
+                    <li><a href="student-dashboard.html">Student Dashboard</a></li>
+                    <li><a href="registration.html">Registration</a></li>
+                    <li><a href="contact.html">Contact Me</a></li>
+                    <li><a href="https://www.gu.edu.eg/" target="_blank" rel="noopener noreferrer">Galala University</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb">
+        <div class="container">
+            Home &gt; Calculator
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <h1 class="text-center">Scientific Calculator</h1>
+
+        <form action="calculator-result.html" method="get">
+
+            <!-- Hidden Fields -->
+            <input type="hidden" name="memory" value="0">
+            <input type="hidden" name="last_result" value="0">
+
+            <div class="calculator-grid">
+
+                <!-- Display -->
+                <div class="span-4">
+                    <label for="display" class="visually-hidden">Result Display</label>
+                    <input type="text" id="display" name="display" readonly value="0"
+                        style="text-align:right; font-size:2em;">
+                </div>
+
+                <!-- Inputs for manual entry (since HTML only can't do logic, we provide inputs for the user to send to the result page) -->
+                <div class="span-4" style="margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                    <p class="text-center"><small>Enter values to calculate:</small></p>
+                    <label for="num1">Number 1:</label>
+                    <input type="number" id="num1" name="num1" step="any" required>
+
+                    <label for="operation">Operation:</label>
+                    <select id="operation" name="operation">
+                        <option value="add">+</option>
+                        <option value="sub">−</option>
+                        <option value="mul">×</option>
+                        <option value="div">÷</option>
+                        <option value="pow">x^y</option>
+                        <option value="sqrt">√</option>
+                        <option value="perc">%</option>
+                    </select>
+
+                    <label for="num2">Number 2:</label>
+                    <input type="number" id="num2" name="num2" step="any">
+                </div>
+
+                <!-- Calculator Buttons (Visual Only / Submit triggers) -->
+                <button type="button" name="op" value="MC">MC</button>
+                <button type="button" name="op" value="MR">MR</button>
+                <button type="button" name="op" value="M+">M+</button>
+                <button type="button" name="op" value="M-">M-</button>
+
+                <button type="button" name="op" value="sqrt">√</button>
+                <button type="button" name="op" value="pow">x^y</button>
+                <button type="button" name="op" value="perc">%</button>
+                <input type="reset" value="C">
+
+                <button type="button">7</button>
+                <button type="button">8</button>
+                <button type="button">9</button>
+                <button type="button" name="op" value="div">÷</button>
+
+                <button type="button">4</button>
+                <button type="button">5</button>
+                <button type="button">6</button>
+                <button type="button" name="op" value="mul">×</button>
+
+                <button type="button">1</button>
+                <button type="button">2</button>
+                <button type="button">3</button>
+                <button type="button" name="op" value="sub">−</button>
+
+                <button type="button">0</button>
+                <button type="button">.</button>
+                <input type="submit" value="=" class="span-2" style="background-color: var(--accent-color);">
+            </div>
+
+        </form>
+
+        <section id="history" style="margin-top: 40px;">
+            <fieldset>
+                <legend>Calculation History</legend>
+                <ol>
+                    <li>10 + 5 = 15</li>
+                    <li>100 * 0.5 = 50</li>
+                    <li>sqrt(64) = 8</li>
+                </ol>
+            </fieldset>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About Us</a> |
+                <a href="contact.html">Contact</a> |
+                <a href="#">Privacy Policy</a> |
+                <a href="#">Terms of Service</a>
+            </div>
+
+            <div class="contact-email">
+                <p>Email us: <a href="mailto:info@educonnect.com">info@educonnect.com</a></p>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.twitter.com" target="_blank" rel="noopener">Twitter</a>
+            </div>
+
+            <p>&copy; 2025 EduConnect. All rights reserved.</p>
+            <p>Last Updated: <time datetime="2025-11-27">November 27, 2025</time></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

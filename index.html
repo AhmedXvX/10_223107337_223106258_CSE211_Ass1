@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="EduConnect - Your Gateway to Online Learning. Explore courses, manage your studies, and connect with instructors." />
+  <meta name="keywords" content="education, online learning, courses, university, student dashboard" />
+  <meta name="author" content="Antigravity AI" />
+  <title>Home - EduConnect</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Header Section -->
+  <header>
+    <div class="container" role="logo-link">
+      <div class="logo" id="logo">
+        <h1>EduConnect</h1>
+        <p>Empowering Your Future</p>
+        <a href="index.html" id="logo-link">Home</a>
+      </div>
+      <!-- Primary Navigation -->
+      <nav id="main-navigation" role="navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pages/about.html">About Us</a></li>
+          <li><a href="pages/course-catalog.html">Course Catalog</a></li>
+          <li><a href="pages/student-dashboard.html">Student Dashboard</a></li>
+          <li><a href="pages/registration.html">Registration</a></li>
+          <li><a href="pages/contact.html">Contact Me</a></li>
+          <li><a href="https://www.gu.edu.eg/" target="_blank" rel="noopener noreferrer">Galala University</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumb (Not on Homepage) -->
+  <nav aria-label="breadcrumb" class="breadcrumb">
+    <div class="container">
+      Home
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container grid-2">
+    <!-- Left Column (70%) -->
+    <div class="left-column">
+      <!-- Welcome Section -->
+      <section id="welcome">
+        <header style="text-align: center;">
+          <h2>Welcome to EduConnect</h2>
+          <p>
+            Welcome to the premier platform for online education. We provide
+            top-tier courses to help you advance your career and knowledge.
+          </p>
+        </header>
+      </section>
+
+      <!-- Featured Courses -->
+      <section id="featured-courses">
+        <h2>Featured Courses</h2>
+
+        <article class="course-card">
+          <figure>
+            <img src="images/CSE_211_1.png" alt="Web Development Bootcamp"
+              style="width: 100%; height: auto; background: #ccc" />
+            <figcaption>Web Development Bootcamp</figcaption>
+          </figure>
+          <h3>CSE 211: Web Programming</h3>
+          <h4>Master HTML5, CSS3, JavaScript, React, Express.js, GitHub, and SQLite/Postgres.</h4>
+          <p>This course introduces students to the principles and practices of modern web application development. The
+            curriculum covers the complete lifecycle of building web applications, from design and front-end
+            implementation with HTML5 and CSS3, to adding interactivity with JavaScript, and developing dynamic
+            front-end applications using React. On the server side, students will use Node.js and the Express.js
+            framework to design and implement RESTful APIs, integrate with relational databases (SQLite/Postgres), and
+            manage data-driven workflows. Emphasis is placed on responsive design, accessibility, security, and
+            industry-standard development tools and practices. By the end of the course, students will have built and
+            deployed a full-stack web application to the cloud, gaining both practical skills and real-world project
+            experience.
+          </p>
+        </article>
+
+        <article class="course-card">
+          <figure>
+            <img src="images/course1.jpg" alt="Introduction to Computer Science"
+              style="width: 100%; height: auto; background: #ccc" />
+            <figcaption>Introduction to Computer Science</figcaption>
+          </figure>
+          <h3>Introduction to Computer Science</h3>
+          <p>Learn the basics of programming and algorithms.</p>
+        </article>
+
+        <article class="course-card">
+          <figure>
+            <img src="images/course2.jpg" alt="Data Science Fundamentals"
+              style="width: 100%; height: auto; background: #ccc" />
+            <figcaption>Data Science Fundamentals</figcaption>
+          </figure>
+          <h3>Data Science Fundamentals</h3>
+          <p>Analyze data and build predictive models.</p>
+        </article>
+      </section>
+
+      <!-- Latest Announcements -->
+      <section id="announcements">
+        <h2>Latest Announcements</h2>
+        <article>
+          <h3>New Semester Registration Open</h3>
+          <p>
+            Registration for the Fall 2025 semester is now open. Sign up
+            today!
+          </p>
+          <time datetime="2025-11-27">November 27, 2025</time>
+        </article>
+        <article>
+          <h3>System Maintenance</h3>
+          <p>Scheduled maintenance will occur this weekend.</p>
+          <time datetime="2025-11-29">November 29, 2025</time>
+        </article>
+      </section>
+
+      <!-- Statistics Section -->
+      <section id="statistics">
+        <h2>Our Impact</h2>
+        <dl>
+          <dt>Students Enrolled</dt>
+          <dd>999999+</dd>
+          <dt>Courses Available</dt>
+          <dd>1000+</dd>
+          <dt>Expert Instructors</dt>
+          <dd>800+</dd>
+        </dl>
+      </section>
+    </div>
+
+    <!-- Right Column (30%) -->
+    <div class="right-column">
+      <!-- Search Form -->
+      <section id="search">
+        <h3>Search Courses</h3>
+        <form action="#" method="get">
+          <label for="search-input">Search</label>
+          <input type="text" id="search-input" name="q" placeholder="CSE 211" />
+          <input type="submit" value="Search" />
+        </form>
+      </section>
+
+      <!-- Quick Navigation Links -->
+      <nav aria-label="Quick Links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="pages/registration.html">Register</a></li>
+          <li><a href="pages/course-catalog.html">Catalog</a></li>
+          <li><a href="pages/contact.html">Support</a></li>
+        </ul>
+      </nav>
+
+      <!-- Marquee News -->
+      <section id="news-ticker">
+        <h3>Latest News</h3>
+        <!-- Using marquee as requested by "Marquee news (semantically appropriate tag)" - note: marquee is deprecated/non-standard but often requested. 
+                     Alternatively, a CSS animation on a div is better, but for "semantically appropriate" usually implies <aside> or <section> with scrolling text. 
+                     However, the prompt explicitly asks for "Marquee news". I will use a div with CSS animation if possible, or the actual marquee tag if the user insists on "Marquee". 
+                     Given "semantically appropriate tag", <marquee> is NOT semantic. I will use a scrolling div. -->
+        <div class="marquee-container" style="
+              overflow: hidden;
+              white-space: nowrap;
+              border: 1px solid #ddd;
+              padding: 10px;
+            ">
+          <div style="
+                display: inline-block;
+                animation: marquee 10s linear infinite;
+              ">
+            New courses added weekly! | Join our webinar on Friday! | 50% off for early birds!
+          </div>
+        </div>
+        <style>
+          @keyframes marquee {
+            0% {
+              transform: translateX(100%);
+            }
+
+            100% {
+              transform: translateX(-100%);
+            }
+          }
+        </style>
+      </section>
+
+      <!-- Advertisement -->
+      <aside id="advertisement">
+        <h3>Sponsored</h3>
+        <figure>
+          <img src="images/cse_211_2.png" alt="Advertisement for Coding Bootcamp"
+            style="width: 100%; background: #eee; min-height: 150px" />
+          <figcaption>Unlock the full potential of web development with Professor Samy Ghoniemy – master modern web
+            programming fundamentals to advanced techniques!</figcaption>
+        </figure>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-links">
+        <a href="pages/about.html">About Us</a> |
+        <a href="pages/contact.html">Contact</a> |
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="contact-email">
+        <p>
+          Email us:
+          <a href="mailto:info@educonnect.com">info@educonnect.com</a>
+        </p>
+      </div>
+
+      <div class="social-links">
+        </p>
+      </div>
+  </footer>
+</body>
+
+</html>

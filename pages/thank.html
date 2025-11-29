@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Registration confirmation page.">
+    <meta name="keywords" content="thank you, confirmation, registration">
+    <meta name="author" content="Antigravity AI">
+    <title>Thank You - EduConnect</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>EduConnect</h1>
+                <p>Empowering Your Future</p>
+            </div>
+            <!-- Primary Navigation -->
+            <nav id="main-navigation" role="navigation">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="course-catalog.html">Course Catalog</a></li>
+                    <li><a href="student-dashboard.html">Student Dashboard</a></li>
+                    <li><a href="registration.html">Registration</a></li>
+                    <li><a href="contact.html">Contact Me</a></li>
+                    <li><a href="https://www.gu.edu.eg/" target="_blank" rel="noopener noreferrer">Galala University</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb">
+        <div class="container">
+            Home &gt; Registration &gt; Thank You
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container text-center">
+
+        <h1>Thank You for Registration!</h1>
+        <p>Your registration has been successfully submitted. We are excited to have you join our community.</p>
+
+        <section id="submission-summary">
+            <h2>Submission Summary</h2>
+            <dl id="summary-list">
+                <!-- Data will be populated here via JS from URL parameters -->
+                <dt>Reference Number</dt>
+                <dd>REF-2025-<span id="ref-num">12345</span></dd>
+            </dl>
+        </section>
+
+        <section id="next-steps">
+            <h2>Next Steps</h2>
+            <ol style="text-align: left; display: inline-block;">
+                <li>Check your email for a confirmation link.</li>
+                <li>Log in to the Student Dashboard.</li>
+                <li>Complete your profile setup.</li>
+                <li>Browse the course catalog and start learning.</li>
+            </ol>
+        </section>
+
+        <section id="timeline">
+            <h2>Timeline</h2>
+            <p>Your application will be reviewed within <strong>3-5 business days</strong>.</p>
+        </section>
+
+        <div class="action-links">
+            <a href="../index.html" class="button">Return to Homepage</a>
+            <a href="student-dashboard.html" class="button">Go to Student Dashboard</a>
+        </div>
+
+        <section id="contact-support">
+            <h3>Need Help?</h3>
+            <address>
+                Contact our support team at <a href="mailto:support@educonnect.com">support@educonnect.com</a><br>
+                or call +1 (555) 123-4567.
+            </address>
+        </section>
+
+        <p>Submission Time: <time id="submission-time" datetime="">Loading...</time></p>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About Us</a> |
+                <a href="contact.html">Contact</a> |
+                <a href="#">Privacy Policy</a> |
+                <a href="#">Terms of Service</a>
+            </div>
+
+            <div class="contact-email">
+                <p>Email us: <a href="mailto:info@educonnect.com">info@educonnect.com</a></p>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.twitter.com" target="_blank" rel="noopener">Twitter</a>
+            </div>
+
+            <p>&copy; 2025 EduConnect. All rights reserved.</p>
+            <p>Last Updated: <time datetime="2025-11-27">November 27, 2025</time></p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple script to parse URL parameters and display them in the DL
+        document.addEventListener('DOMContentLoaded', function () {
+            const params = new URLSearchParams(window.location.search);
+            const summaryList = document.getElementById('summary-list');
+
+            // Generate random ref num
+            document.getElementById('ref-num').textContent = Math.floor(Math.random() * 100000);
+
+            // Set current time
+            const now = new Date();
+            const timeElement = document.getElementById('submission-time');
+            timeElement.dateTime = now.toISOString();
+            timeElement.textContent = now.toLocaleString();
+
+            const fieldsToShow = ['fullName', 'studentID', 'email', 'major', 'degree'];
+            const labels = {
+                'fullName': 'Full Name',
+                'studentID': 'Student ID',
+                'email': 'Email',
+                'major': 'Major',
+                'degree': 'Degree'
+            };
+
+            fieldsToShow.forEach(field => {
+                if (params.has(field)) {
+                    const dt = document.createElement('dt');
+                    dt.textContent = labels[field];
+                    const dd = document.createElement('dd');
+                    dd.textContent = params.get(field);
+                    summaryList.appendChild(dt);
+                    summaryList.appendChild(dd);
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
