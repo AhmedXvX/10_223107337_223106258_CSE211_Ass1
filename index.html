@@ -14,15 +14,17 @@
 
 <body>
   <!-- Header Section -->
-  <header>
-    <div class="container" role="logo-link">
-      <div class="logo" id="logo">
+  <header class="main-header">
+    <div class="container">
+      <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
         <h1>EduConnect</h1>
         <p>Empowering Your Future</p>
-        <a href="index.html" id="logo-link">Home</a>
       </div>
       <!-- Primary Navigation -->
-      <nav id="main-navigation" role="navigation">
+      <!--nav id="main-navigation" role="navigation"
+            Based on the W3 markup validation warning("Warning: The navigation role is unnecessary for element nav."), the role attribute is removed.
+            -->
+      <nav id="main-navigation">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="pages/about.html">About Us</a></li>
@@ -30,7 +32,8 @@
           <li><a href="pages/student-dashboard.html">Student Dashboard</a></li>
           <li><a href="pages/registration.html">Registration</a></li>
           <li><a href="pages/contact.html">Contact Me</a></li>
-          <li><a href="https://www.gu.edu.eg/" target="_blank" rel="noopener noreferrer">Galala University</a></li>
+          <li><a href="https://www.gu.edu.eg/" target="_blank" rel="noopener noreferrer">Galala University</a>
+          </li>
         </ul>
       </nav>
     </div>

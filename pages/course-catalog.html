@@ -14,14 +14,17 @@
 <body>
 
     <!-- Header Section -->
-    <header>
+    <header class="main-header">
         <div class="container">
-            <div class="logo">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
                 <h1>EduConnect</h1>
                 <p>Empowering Your Future</p>
             </div>
             <!-- Primary Navigation -->
-            <nav id="main-navigation" role="navigation">
+            <!--nav id="main-navigation" role="navigation"
+            Based on the W3 markup validation warning("Warning: The navigation role is unnecessary for element nav."), the role attribute is removed.
+            -->
+            <nav id="main-navigation">
                 <ul>
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
@@ -44,10 +47,10 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="container grid-2">
+    <main class="container catalog-grid">
 
-        <!-- Sidebar Filters (20% width roughly handled by grid-2 css, but might need adjustment for 20/80 split) -->
-        <aside class="sidebar" style="grid-column: span 1;">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
             <h3>Filter Courses</h3>
             <form action="#" method="get">
                 <fieldset>
@@ -79,18 +82,8 @@
             </form>
         </aside>
 
-        <!-- Main Content Area (80%) -->
-        <div class="content" style="grid-column: span 3;">
-            <!-- Note: Inline style override for grid to simulate 25%/75% or similar if grid-2 is 70/30. 
-                 I'll rely on the CSS grid-2 class but maybe add a specific class for catalog if needed. 
-                 For now, I'll use a style block to override the grid for this page specifically to match 20/80 requirement better. -->
-            <style>
-                @media (min-width: 768px) {
-                    main.grid-2 {
-                        grid-template-columns: 20% 80%;
-                    }
-                }
-            </style>
+        <!-- Main Content Area -->
+        <div class="content">
 
             <section id="search-sort">
                 <form action="#" method="get"
@@ -107,6 +100,32 @@
 
             <section id="course-list" class="grid-3">
                 <!-- Course 1 -->
+                <article class="course-card">
+                    <figure>
+                        <img src="../images/cse_211_1.png" alt="Web Dev" style="width:100%; background:#ccc;">
+                        <figcaption><strong>CSE 211</strong> Web Programming</figcaption>
+                    </figure>
+                    <h3><a href="course-detail.html">CSE 211: <br>Web Programming</a></h3>
+                    <p>Master HTML, CSS, JS.</p>
+                    <dl>
+                        <dt>Instructor</dt>
+                        <dd>Prof. Samy Ghoniemy</dd>
+                        <dt>Duration</dt>
+                        <dd>15 Weeks</dd>
+                        <dt>Level</dt>
+                        <dd>Intermediate</dd>
+                        <dt>Price</dt>
+                        <dd>$89.99</dd>
+                    </dl>
+                    <div class="rating">★★★★★ (5.0)</div>
+                    <ul>
+                        <li>Frontend</li>
+                        <li>Backend</li>
+                    </ul>
+                    <a href="course-detail.html" class="button">View Details</a>
+                </article>
+
+                <!-- Course 2 -->
                 <article class="course-card">
                     <figure>
                         <img src="../images/course1.jpg" alt="Intro to CS" style="width:100%; background:#ccc;">
@@ -128,32 +147,6 @@
                     <ul>
                         <li>Python Basics</li>
                         <li>Algorithms</li>
-                    </ul>
-                    <a href="course-detail.html" class="button">View Details</a>
-                </article>
-
-                <!-- Course 2 -->
-                <article class="course-card">
-                    <figure>
-                        <img src="../images/cse_211_1.png" alt="Web Dev" style="width:100%; background:#ccc;">
-                        <figcaption>Web Dev Bootcamp</figcaption>
-                    </figure>
-                    <h3><a href="course-detail.html">Web Development Bootcamp</a></h3>
-                    <p>Master HTML, CSS, JS.</p>
-                    <dl>
-                        <dt>Instructor</dt>
-                        <dd>Jane Doe</dd>
-                        <dt>Duration</dt>
-                        <dd>12 Weeks</dd>
-                        <dt>Level</dt>
-                        <dd>Intermediate</dd>
-                        <dt>Price</dt>
-                        <dd>$89.99</dd>
-                    </dl>
-                    <div class="rating">★★★★★ (5.0)</div>
-                    <ul>
-                        <li>Frontend</li>
-                        <li>Backend</li>
                     </ul>
                     <a href="course-detail.html" class="button">View Details</a>
                 </article>
@@ -300,7 +293,7 @@
                             <td>12 Weeks</td>
                             <td>Intermediate</td>
                             <td>5.0</td>
-                            <td rowspan="2">Waitlist</td> <!-- Rowspan example -->
+                            <td>Waitlist</td>
                         </tr>
                         <tr>
                             <td>Data Science</td>
@@ -332,7 +325,7 @@
             </div>
 
             <div class="contact-email">
-                <p>Email us: <a href="mailto:info@educonnect.com">info@educonnect.com</a></p>
+                <p>Email us: <a href="mailto:aam105951@gu.edu.eg">aam105951@gu.edu.eg</a></p>
             </div>
 
             <div class="social-links">

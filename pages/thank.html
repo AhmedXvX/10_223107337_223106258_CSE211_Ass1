@@ -14,14 +14,17 @@
 <body>
 
     <!-- Header Section -->
-    <header>
+    <header class="main-header">
         <div class="container">
-            <div class="logo">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
                 <h1>EduConnect</h1>
                 <p>Empowering Your Future</p>
             </div>
             <!-- Primary Navigation -->
-            <nav id="main-navigation" role="navigation">
+            <!--nav id="main-navigation" role="navigation"
+            Based on the W3 markup validation warning("Warning: The navigation role is unnecessary for element nav."), the role attribute is removed.
+            -->
+            <nav id="main-navigation">
                 <ul>
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
@@ -44,50 +47,74 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="container text-center">
-
-        <h1>Thank You for Registration!</h1>
-        <p>Your registration has been successfully submitted. We are excited to have you join our community.</p>
-
-        <section id="submission-summary">
-            <h2>Submission Summary</h2>
-            <dl id="summary-list">
-                <!-- Data will be populated here via JS from URL parameters -->
-                <dt>Reference Number</dt>
-                <dd>REF-2025-<span id="ref-num">12345</span></dd>
-            </dl>
+    <main style="padding: 0 0;">
+        <section class="thank-you-hero text-center">
+            <div class="container">
+                <div class="success-icon">🎉</div>
+                <h1>Thank You for Registration!</h1>
+                <p id="personalized-message" class="text-xl mb-4"></p>
+                <p class="text-muted">We have received your registration. You will receive a confirmation email shortly.
+                </p>
+            </div>
         </section>
 
-        <section id="next-steps">
-            <h2>Next Steps</h2>
-            <ol style="text-align: left; display: inline-block;">
-                <li>Check your email for a confirmation link.</li>
-                <li>Log in to the Student Dashboard.</li>
-                <li>Complete your profile setup.</li>
-                <li>Browse the course catalog and start learning.</li>
-            </ol>
-        </section>
+        <div class="container text-center">
+            <section id="submission-summary" class="summary-card">
+                <h2 class="h3 mb-4">Submission Summary</h2>
+                <dl id="summary-list">
+                    <dt>Reference Number</dt>
+                    <dd>REF-2025-<span id="ref-num">12345</span></dd>
+                    <dt>Submission Time</dt>
+                    <dd><time id="submission-time" datetime="">Loading...</time></dd>
+                </dl>
+            </section>
 
-        <section id="timeline">
-            <h2>Timeline</h2>
-            <p>Your application will be reviewed within <strong>3-5 business days</strong>.</p>
-        </section>
+            <section id="next-steps">
+                <h2>Next Steps</h2>
+                <ol class="next-steps-grid">
+                    <li class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Check Email</h3>
+                        <p>Look for a confirmation link in your inbox to verify your email address.</p>
+                    </li>
+                    <li class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Student Dashboard</h3>
+                        <p>Log in to the Student Dashboard to track your application status.</p>
+                    </li>
+                    <li class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Profile Setup</h3>
+                        <p>Complete your profile with any missing documents or information.</p>
+                    </li>
+                    <li class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Start Learning</h3>
+                        <p>Browse the course catalog and enroll in your first classes.</p>
+                    </li>
+                </ol>
+            </section>
 
-        <div class="action-links">
-            <a href="../index.html" class="button">Return to Homepage</a>
-            <a href="student-dashboard.html" class="button">Go to Student Dashboard</a>
+            <section id="timeline" class="mb-5">
+                <h2>Timeline</h2>
+                <div class="p-4 bg-white rounded-lg border inline-block">
+                    <p>Your application will be reviewed within <strong>3-5 business days</strong>.</p>
+                </div>
+            </section>
+
+            <div class="action-links mb-5">
+                <a href="../index.html" class="button">Return to Homepage</a>
+                <a href="student-dashboard.html" class="button btn-secondary">Go to Student Dashboard</a>
+            </div>
+
+            <section id="contact-support" class="mt-5">
+                <h3>Need Help?</h3>
+                <address class="text-muted">
+                    Contact our support team at <a href="mailto:support@educonnect.com">support@educonnect.com</a><br>
+                    or call +1 (555) 123-4567.
+                </address>
+            </section>
         </div>
-
-        <section id="contact-support">
-            <h3>Need Help?</h3>
-            <address>
-                Contact our support team at <a href="mailto:support@educonnect.com">support@educonnect.com</a><br>
-                or call +1 (555) 123-4567.
-            </address>
-        </section>
-
-        <p>Submission Time: <time id="submission-time" datetime="">Loading...</time></p>
-
     </main>
 
     <!-- Footer -->
@@ -101,7 +128,7 @@
             </div>
 
             <div class="contact-email">
-                <p>Email us: <a href="mailto:info@educonnect.com">info@educonnect.com</a></p>
+                <p>Email us: <a href="mailto:aam105951@gu.edu.eg">aam105951@gu.edu.eg</a></p>
             </div>
 
             <div class="social-links">
@@ -129,6 +156,12 @@
             const timeElement = document.getElementById('submission-time');
             timeElement.dateTime = now.toISOString();
             timeElement.textContent = now.toLocaleString();
+
+            // Personalized message
+            const fullName = params.get('fullName');
+            if (fullName) {
+                document.getElementById('personalized-message').textContent = `Hello, ${fullName}!`;
+            }
 
             const fieldsToShow = ['fullName', 'studentID', 'email', 'major', 'degree'];
             const labels = {

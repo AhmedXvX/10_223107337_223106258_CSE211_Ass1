@@ -14,14 +14,17 @@
 <body>
 
     <!-- Header Section -->
-    <header>
+    <header class="main-header">
         <div class="container">
-            <div class="logo">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
                 <h1>EduConnect</h1>
                 <p>Empowering Your Future</p>
             </div>
             <!-- Primary Navigation -->
-            <nav id="main-navigation" role="navigation">
+            <!--nav id="main-navigation" role="navigation"
+            Based on the W3 markup validation warning("Warning: The navigation role is unnecessary for element nav."), the role attribute is removed.
+            -->
+            <nav id="main-navigation">
                 <ul>
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
@@ -47,66 +50,119 @@
     <main class="container">
 
         <section id="introduction">
-            <h2>About EduConnect</h2>
-            <p>EduConnect is dedicated to providing high-quality online education to students worldwide. Our platform
-                bridges the gap between traditional learning and modern technology.</p>
-            <figure>
-                <img src="../images/about_campus.jpg" alt="EduConnect Campus View"
-                    style="width:100%; max-width:600px; height:auto; background:#ccc;">
-                <figcaption>Our virtual campus connects students globally.</figcaption>
-            </figure>
+            <h2>About CSE 211</h2>
+            <p>This course introduces students to the principles and practices of modern web application development.
+                The curriculum covers the complete lifecycle of building web applications, from design and front-end
+                implementation with HTML5 and CSS3, to adding interactivity with JavaScript, and developing dynamic
+                front-end applications using React. On the server side, students will use Node.js and the Express.js
+                framework to design and implement RESTful APIs, integrate with relational databases (SQLite/Postgres),
+                and manage data-driven workflows. Emphasis is placed on responsive design, accessibility, security, and
+                industry-standard development tools and practices. By the end of the course, students will have built
+                and deployed a full-stack web application to the cloud, gaining both practical skills and real-world
+                project experience.</p>
         </section>
 
         <section id="objectives">
             <h3>Course Objectives</h3>
             <ol>
-                <li>To provide accessible education to everyone.</li>
-                <li>To foster a community of lifelong learners.</li>
-                <li>To equip students with practical skills for the modern workforce.</li>
-                <li>To innovate in the field of online pedagogy.</li>
+                <li>Teach the basics of modern web development using HTML5 and CSS3.</li>
+                <li>Introduce interactive web functionality with JavaScript (ES6+).</li>
+                <li>Develop skills for building front-end applications with React.</li>
+                <li>Explain server-side development using Node.js and Express.</li>
+                <li>EShow how to integrate web applications with relational databases.</li>
+                <li>Present key web standards, accessibility rules, and security practices.</li>
+                <li>Train students to use modern development tools and deployment workflows.</li>
+                <li>Build the ability to evaluate and improve web application performance.</li>
+
             </ol>
         </section>
 
         <section id="topics">
             <h3>Topics Covered</h3>
+            <h4>Web Fundamentals</h4>
             <ul>
-                <li>Computer Science & Engineering</li>
-                <li>Business Administration</li>
-                <li>Data Science & Analytics</li>
-                <li>Digital Marketing</li>
-                <li>Graphic Design</li>
+                <li>Internet History: Covers the evolution of Web 1.0, 2.0, and 3.0.</li>
+                <li>Architecture: Explains Client/Server models.</li>
+                <li>Architecture: Explains Client/Server models.</li>
             </ul>
+            <h4>Frontend Development</h4>
+            <ul>
+                <li>HTML5: Focuses on document structure and semantic tags.</li>
+                <li>CSS Styling: Covers the Box Model, colors, and typography.</li>
+                <li>Layouts: Teaches Flexbox and Grid systems.</li>
+                <li>Responsiveness: Uses media queries for mobile-friendly designs.</li>
+                <li>JavaScript Basics: Includes variables, loops, and functions.</li>
+                <li>DOM: Covers manipulating elements and handling events.</li>
+                <li>Async JS: Teaches Promises, async/await, and fetching data.</li>
+                <li>React: Focuses on components, state, and routing.</li>
+            </ul>
+
+            <h4>Backend & APIs</h4>
+            <ul>
+                <li>Node.js: Introduces the runtime environment and npm.</li>
+                <li>Express.js: Teaches building web servers.</li>
+                <li>APIs: Covers designing RESTful APIs and routes.</li>
+                <li>Data Format: Explains handling JSON data.</li>
+            </ul>
+
+            <h4>Databases</h4>
+            <ul>
+                <li>Integration: Connects apps to SQLite or PostgreSQL.</li>
+                <li>Operations: Teaches CRUD (Create, Read, Update, Delete).</li>
+                <li>Concepts: Compares SQL and NoSQL databases.</li>
+            </ul>
+
+            <h4>Security & Tools</h4>
+            <ul>
+                <li>Security: Covers CORS, JWT, and HTTPS</li>
+                <li>Authentication: Uses bcrypt and secure cookies.</li>
+                <li>Accessibility: Applies WCAG 2.2 guidelines.</li>
+                <li>Performance: Audits using Core Web Vitals.</li>
+                <li>Version Control: Uses Git and GitHub for collaboration.</li>
+                <li>Deployment: Deploys apps to Vercel or Netlify.</li>
+            </ul>
+
         </section>
 
         <section id="instructor">
             <h3>Meet the Instructor</h3>
+            <figure>
+                <img src="../images/Samy-Ghoniemy.jpg" alt="Prof. Samy Ghoniemy"
+                    style="max-width: 200px; border-radius: 50%; display: block; margin-bottom: 20px;">
+            </figure>
             <dl>
                 <dt>Name</dt>
-                <dd>Dr. Sarah Johnson</dd>
+                <dd>Prof. Samy Ghoniemy </dd>
                 <dt>Qualification</dt>
-                <dd>Ph.D. in Computer Science, MIT</dd>
+                <dd>Ph.D. in Computer Engineering from Carleton University, Canada.</dd>
                 <dt>Experience</dt>
-                <dd>15+ years in software engineering and academia.</dd>
+                <dd>33+ years of experience in higher education, specializing in Computer Science, Artificial
+                    Intelligence, and Data Science.</dd>
                 <dt>Specialization</dt>
-                <dd>Artificial Intelligence and Machine Learning</dd>
+                <dd>Computer Science, Artificial Intelligence, and Data Science.</dd>
             </dl>
         </section>
 
         <section id="benefits">
             <h3>Course Benefits</h3>
-            <p>By joining EduConnect, you gain access to:</p>
+            <p>This course offers numerous benefits, including:</p>
             <ul>
-                <li><strong>Flexible Learning:</strong> Study at your own pace.</li>
-                <li><strong>Expert Guidance:</strong> Learn from industry leaders.</li>
-                <li><strong>Certification:</strong> Earn recognized certificates upon completion.</li>
+                <li><strong>Full-Stack Skills:</strong> You will learn both frontend and backend development.</li>
+                <li><strong>Portfolio Project:</strong> You will build and deploy a complete web application.</li>
+                <li><strong>Industry Tools:</strong> You will use professional tools like Git and VS Code.</li>
+                <li><strong>Responsive Design:</strong> You will create websites that work on mobile and desktop.</li>
+                <li><strong>Database Management:</strong> You will learn to integrate SQL databases like PostgreSQL.
+                </li>
+                <li><strong>Free Resources:</strong> You will use strictly free and open-source software.</li>
+                <li><strong>Performance:</strong> You will learn to optimize apps using Core Web Vitals.</li>
             </ul>
         </section>
 
         <section id="philosophy">
             <h3>Our Philosophy</h3>
             <blockquote>
-                "Education is not the filling of a pail, but the lighting of a fire."
-                <cite>— William Butler Yeats</cite>
+                "Web programming is not just writing code, but bringing ideas to life."
+                <cite>— Prof. Samy Ghoniemy</cite>
             </blockquote>
         </section>
 
@@ -123,7 +179,7 @@
             </div>
 
             <div class="contact-email">
-                <p>Email us: <a href="mailto:info@educonnect.com">info@educonnect.com</a></p>
+                <p>Email us: <a href="mailto:aam105951@gu.edu.eg">aam105951@gu.edu.eg</a></p>
             </div>
 
             <div class="social-links">

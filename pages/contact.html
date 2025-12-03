@@ -14,14 +14,17 @@
 <body>
 
     <!-- Header Section -->
-    <header>
+    <header class="main-header">
         <div class="container">
-            <div class="logo">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
                 <h1>EduConnect</h1>
                 <p>Empowering Your Future</p>
             </div>
             <!-- Primary Navigation -->
-            <nav id="main-navigation" role="navigation">
+            <!--nav id="main-navigation" role="navigation"
+            Based on the W3 markup validation warning("Warning: The navigation role is unnecessary for element nav."), the role attribute is removed.
+            -->
+            <nav id="main-navigation">
                 <ul>
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
@@ -52,26 +55,25 @@
 
             <div class="contact-details">
                 <h3>Contact Information</h3>
-                <dl>
-                    <dt>Email</dt>
-                    <dd><a href="mailto:support@educonnect.com">support@educonnect.com</a></dd>
+                <address>
+                    <dl>
+                        <dt>Ahmed Abdelazim's Mail</dt>
+                        <dd><a href="mailto: aam105951@gu.edu.eg">aam105951@gu.edu.eg</a></dd>
+                        <dt>Islam Jummah's Mail</dt>
+                        <dd><a href="mailto: ima501739@Gu.edu.eg">ima501739@Gu.edu.eg</a></dd>
 
-                    <dt>Phone</dt>
-                    <dd>+1 (555) 123-4567</dd>
-                    <dd>+1 (555) 987-6543</dd>
+                        <dt>Phone</dt>
+                        <dd>15888</dd>
 
-                    <dt>Address</dt>
-                    <dd>
-                        <address>
-                            EduConnect University Campus<br>
-                            123 Learning Way<br>
-                            Knowledge City, KC 45678
-                        </address>
-                    </dd>
+                        <dt>Address</dt>
+                        <dd>
+                            Galala Plateau, Attaka, Suez, Egypt
+                        </dd>
 
-                    <dt>University Website</dt>
-                    <dd><a href="https://www.gu.edu.eg/" target="_blank">www.gu.edu.eg</a></dd>
-                </dl>
+                        <dt>University Website</dt>
+                        <dd><a href="https://www.gu.edu.eg/" target="_blank">www.gu.edu.eg</a></dd>
+                    </dl>
+                </address>
             </div>
         </section>
 
@@ -81,36 +83,55 @@
                 <caption>Weekly Instructor Availability</caption>
                 <thead>
                     <tr>
-                        <th>Day</th>
-                        <th>Morning Slot</th>
-                        <th>Afternoon Slot</th>
+                        <th scope="col">Day</th>
+                        <th scope="col">Slot 1</th>
+                        <th scope="col">Slot 2</th>
+                        <th scope="col">Slot 3</th>
+                        <th scope="col">Slot 4</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Monday</td>
-                        <td>09:00 AM - 11:00 AM</td>
-                        <td>02:00 PM - 04:00 PM</td>
+                        <th scope="row">Saturday</th>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
                     </tr>
                     <tr>
-                        <td>Tuesday</td>
-                        <td>10:00 AM - 12:00 PM</td>
-                        <td>01:00 PM - 03:00 PM</td>
+                        <th scope="row">Sunday</th>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>02:50 - 4:30</td>
                     </tr>
                     <tr>
-                        <td>Wednesday</td>
-                        <td>09:00 AM - 11:00 AM</td>
-                        <td>02:00 PM - 04:00 PM</td>
+                        <th scope="row">Monday</th>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
                     </tr>
                     <tr>
-                        <td>Thursday</td>
-                        <td>10:00 AM - 12:00 PM</td>
-                        <td>01:00 PM - 03:00 PM</td>
+                        <th scope="row">Tuesday</th>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>02:50 - 4:30</td>
                     </tr>
                     <tr>
-                        <td>Friday</td>
-                        <td>09:00 AM - 12:00 PM</td>
-                        <td>Closed</td>
+                        <th scope="row">Wednesday</th>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Thursday</th>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
                     </tr>
                 </tbody>
             </table>
@@ -118,12 +139,10 @@
 
         <section id="location-map">
             <h3>Our Location</h3>
-            <figure>
-                <img src="../images/map_placeholder.jpg" alt="Map showing location of EduConnect Campus"
-                    style="width:100%; height:300px; background:#eee;">
-                <figcaption>Find us at Knowledge City.</figcaption>
-            </figure>
-            <!-- Alternatively, an iframe could be used here if a real map was needed -->
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5285.506147021141!2d32.40276042706569!3d29.429276243470632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1456ff7ff3ddef53%3A0xc068a57c93cba6dc!2z2KzYp9mF2LnYqSDYp9mE2KzZhNin2YTYqQ!5e1!3m2!1sar!2seg!4v1764646624495!5m2!1sar!2seg"
+                width="100%" height="720px" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
         </section>
 
     </main>
@@ -139,7 +158,7 @@
             </div>
 
             <div class="contact-email">
-                <p>Email us: <a href="mailto:info@educonnect.com">info@educonnect.com</a></p>
+                <p>Email us: <a href="mailto:aam105951@gu.edu.eg">aam105951@gu.edu.eg</a></p>
             </div>
 
             <div class="social-links">

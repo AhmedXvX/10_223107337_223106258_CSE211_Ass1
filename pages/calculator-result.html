@@ -14,14 +14,17 @@
 <body>
 
     <!-- Header Section -->
-    <header>
+    <header class="main-header">
         <div class="container">
-            <div class="logo">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
                 <h1>EduConnect</h1>
                 <p>Empowering Your Future</p>
             </div>
             <!-- Primary Navigation -->
-            <nav id="main-navigation" role="navigation">
+            <!--nav id="main-navigation" role="navigation"
+            Based on the W3 markup validation warning("Warning: The navigation role is unnecessary for element nav."), the role attribute is removed.
+            -->
+            <nav id="main-navigation">
                 <ul>
                     <li><a href="../index.html">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
@@ -84,7 +87,7 @@
             </div>
 
             <div class="contact-email">
-                <p>Email us: <a href="mailto:info@educonnect.com">info@educonnect.com</a></p>
+                <p>Email us: <a href="mailto:aam105951@gu.edu.eg">aam105951@gu.edu.eg</a></p>
             </div>
 
             <div class="social-links">
@@ -106,60 +109,60 @@
             const num2 = parseFloat(params.get('num2'));
             const op = params.get('operation');
 
-            let result = 'Invalid Input';
-            let opSymbol = '?';
+            'Invalid Input';
+         = '?';
 
-            if (!isNaN(num1)) {
-                switch (op) {
-                    case 'add':
-                        result = num1 + (isNaN(num2) ? 0 : num2);
-                        opSymbol = '+';
-                        break;
-                    case 'sub':
-                        result = num1 - (isNaN(num2) ? 0 : num2);
-                        opSymbol = '-';
-                        break;
-                    case 'mul':
-                        result = num1 * (isNaN(num2) ? 1 : num2);
-                        opSymbol = '×';
-                        break;
-                    case 'div':
-                        result = num1 / (isNaN(num2) ? 1 : num2);
-                        opSymbol = '÷';
-                        break;
-                    case 'pow':
-                        result = Math.pow(num1, (isNaN(num2) ? 1 : num2));
-                        opSymbol = '^';
-                        break;
-                    case 'sqrt':
-                        result = Math.sqrt(num1);
-                        opSymbol = '√';
-                        document.getElementById('res-num2').parentElement.style.display = 'none'; // Hide second number for unary op
-                        break;
-                    case 'perc':
-                        result = num1 / 100;
-                        opSymbol = '%';
-                        document.getElementById('res-num2').parentElement.style.display = 'none';
-                        break;
-                }
-            }
+       ium1)) {
+            {
 
-            document.getElementById('res-num1').textContent = num1;
-            document.getElementById('res-op').textContent = opSymbol;
-            if (op !== 'sqrt' && op !== 'perc') {
-                document.getElementById('res-num2').textContent = num2;
-            } else {
-                // Hide the second number label and value for unary ops
-                const dds = document.querySelectorAll('#calc-details dd');
-                const dts = document.querySelectorAll('#calc-details dt');
-                // num2 is at index 2 (0-based)
-                dts[2].style.display = 'none';
-                dds[2].style.display = 'none';
-            }
-            document.getElementById('res-final').textContent = result;
-        });
-    </script>
+                res1 + (isNaN(num2) ? 0 : num2);
+                ymbol = +';
+                br
 
-</body>
+                resu1 - (isNaN(num2) ? 0 : num2);
+                -';
 
-</html>
+
+                result1 * (isNaN(num2) ? 1 : num2);
+        ×';
+
+
+                result = 1 / (isNaN(num2) ? 1 : num2);
+        ÷';
+
+                c
+                sult = Mh.pow(num1, (isNaN(num2) ? 1 : num2));
+        ^ ';
+
+                cas
+                lt = Math.sqrt(num1);
+        √';
+                ElementById('res-num2').parentElement.style.display = 'none'; // Hide second number for unary op
+                b
+
+                1 / 100;
+        % ';
+                docElementById('res-num2').parentElement.style.display = 'none';
+                ak;
+
+
+
+                ElementById('res-num1').textContent = num1;
+                ElementById('res-op').textContent = opSymbol;
+       isqrt' && op !== 'perc') {
+                ElementById('res-num2').textContent = num2;
+            } 
+        second number label and value for unary ops
+        document.querySelectorAll('#calc-details dd');
+            document.querySelectorAll('#calc-details dt');
+        t index 2(0 - based)
+            [2].styl.display = 'none';
+            s[2].sty.display = 'none';
+
+            ElementById('res-final').textContent = result;
+        })
+        ript >
+
+</body >
+
+</html >
