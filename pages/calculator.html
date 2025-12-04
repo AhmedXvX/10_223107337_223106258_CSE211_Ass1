@@ -4,35 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Scientific Calculator tool for students.">
-    <meta name="keywords" content="calculator, scientific, math, tool">
-    <meta name="author" content="Antigravity AI">
-    <title>Calculator - EduConnect</title>
+    <meta name="description" content="Scientific Calculator for EduConnect students.">
+    <title>Scientific Calculator - EduConnect</title>
     <link rel="stylesheet" href="../styles.css">
-    <style>
-        .calculator-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-
-        .calculator-grid button,
-        .calculator-grid input[type="submit"],
-        .calculator-grid input[type="reset"] {
-            padding: 15px;
-            font-size: 1.2em;
-        }
-
-        .span-2 {
-            grid-column: span 2;
-        }
-
-        .span-4 {
-            grid-column: span 4;
-        }
-    </style>
 </head>
 
 <body>
@@ -63,7 +37,7 @@
         </div>
     </header>
 
-    <!-- Breadcrumb -->
+    <!-- Breadcrumb (Not on Homepage) -->
     <nav aria-label="breadcrumb" class="breadcrumb">
         <div class="container">
             Home &gt; Calculator
@@ -72,89 +46,89 @@
 
     <!-- Main Content -->
     <main class="container">
+        <h1>Scientific Calculator</h1>
+        <p>Perform basic and advanced mathematical operations.</p>
 
-        <h1 class="text-center">Scientific Calculator</h1>
+        <form action="calculator-result.html" method="GET" class="calculator-form">
 
-        <form action="calculator-result.html" method="get">
+            <!-- Display Area -->
+            <fieldset class="calc-display">
+                <legend>Display</legend>
+                <label for="display" class="sr-only">Calculator Display</label>
+                <input type="text" id="display" name="display" readonly placeholder="0"
+                    aria-label="Calculator Result Display">
+            </fieldset>
+
+            <!-- Inputs -->
+            <fieldset class="calc-inputs">
+                <legend>Inputs</legend>
+                <div class="form-group">
+                    <label for="num1">First Number:</label>
+                    <input type="number" id="num1" name="num1" required step="any" placeholder="Enter first number">
+                </div>
+                <div class="form-group">
+                    <label for="num2">Second Number:</label>
+                    <input type="number" id="num2" name="num2" step="any"
+                        placeholder="Enter second number (optional for some ops)">
+                </div>
+            </fieldset>
+
+            <!-- Operations -->
+            <fieldset class="calc-operations">
+                <legend>Operations</legend>
+
+                <fieldset class="operation-group">
+                    <legend>Basic Operations</legend>
+                    <button type="submit" name="operation" value="add" aria-label="Add">Add (+)</button>
+                    <button type="submit" name="operation" value="subtract" aria-label="Subtract">Subtract (-)</button>
+                    <button type="submit" name="operation" value="multiply" aria-label="Multiply">Multiply (*)</button>
+                    <button type="submit" name="operation" value="divide" aria-label="Divide">Divide (/)</button>
+                </fieldset>
+
+                <fieldset class="operation-group">
+                    <legend>Advanced Operations</legend>
+                    <button type="submit" name="operation" value="power" aria-label="Power">Power (^)</button>
+                    <button type="submit" name="operation" value="sqrt" aria-label="Square Root">Square Root
+                        (√)</button>
+                    <button type="submit" name="operation" value="percentage" aria-label="Percentage">Percentage
+                        (%)</button>
+                </fieldset>
+            </fieldset>
+
+            <!-- Memory Functions -->
+            <fieldset class="calc-memory">
+                <legend>Memory Functions</legend>
+                <input type="hidden" name="memory_value" value="0">
+                <button type="submit" name="memory_action" value="store" aria-label="Memory Store">MS</button>
+                <button type="submit" name="memory_action" value="recall" aria-label="Memory Recall">MR</button>
+                <button type="submit" name="memory_action" value="clear" aria-label="Memory Clear">MC</button>
+            </fieldset>
+
+            <!-- Control Buttons -->
+            <fieldset class="calc-controls">
+                <legend>Controls</legend>
+                <button type="reset" aria-label="Clear All Inputs">Clear All</button>
+                <button type="submit" name="calculate" value="true" aria-label="Calculate Result">Equals (=)</button>
+            </fieldset>
 
             <!-- Hidden Fields -->
-            <input type="hidden" name="memory" value="0">
-            <input type="hidden" name="last_result" value="0">
+            <input type="hidden" name="memory_value" value="">
+            <input type="hidden" name="last_result" value="">
 
-            <div class="calculator-grid">
-
-                <!-- Display -->
-                <div class="span-4">
-                    <label for="display" class="visually-hidden">Result Display</label>
-                    <input type="text" id="display" name="display" readonly value="0"
-                        style="text-align:right; font-size:2em;">
-                </div>
-
-                <!-- Inputs for manual entry (since HTML only can't do logic, we provide inputs for the user to send to the result page) -->
-                <div class="span-4" style="margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
-                    <p class="text-center"><small>Enter values to calculate:</small></p>
-                    <label for="num1">Number 1:</label>
-                    <input type="number" id="num1" name="num1" step="any" required>
-
-                    <label for="operation">Operation:</label>
-                    <select id="operation" name="operation">
-                        <option value="add">+</option>
-                        <option value="sub">−</option>
-                        <option value="mul">×</option>
-                        <option value="div">÷</option>
-                        <option value="pow">x^y</option>
-                        <option value="sqrt">√</option>
-                        <option value="perc">%</option>
-                    </select>
-
-                    <label for="num2">Number 2:</label>
-                    <input type="number" id="num2" name="num2" step="any">
-                </div>
-
-                <!-- Calculator Buttons (Visual Only / Submit triggers) -->
-                <button type="button" name="op" value="MC">MC</button>
-                <button type="button" name="op" value="MR">MR</button>
-                <button type="button" name="op" value="M+">M+</button>
-                <button type="button" name="op" value="M-">M-</button>
-
-                <button type="button" name="op" value="sqrt">√</button>
-                <button type="button" name="op" value="pow">x^y</button>
-                <button type="button" name="op" value="perc">%</button>
-                <input type="reset" value="C">
-
-                <button type="button">7</button>
-                <button type="button">8</button>
-                <button type="button">9</button>
-                <button type="button" name="op" value="div">÷</button>
-
-                <button type="button">4</button>
-                <button type="button">5</button>
-                <button type="button">6</button>
-                <button type="button" name="op" value="mul">×</button>
-
-                <button type="button">1</button>
-                <button type="button">2</button>
-                <button type="button">3</button>
-                <button type="button" name="op" value="sub">−</button>
-
-                <button type="button">0</button>
-                <button type="button">.</button>
-                <input type="submit" value="=" class="span-2" style="background-color: var(--accent-color);">
-            </div>
-
-        </form>
-
-        <section id="history" style="margin-top: 40px;">
-            <fieldset>
+            <!-- History Section -->
+            <fieldset class="calc-history">
                 <legend>Calculation History</legend>
-                <ol>
-                    <li>10 + 5 = 15</li>
-                    <li>100 * 0.5 = 50</li>
-                    <li>sqrt(64) = 8</li>
+                <ol id="history-list">
+                    <li><em>10 + 1 = 11</em></li>
+                    <li><em>10 - 1 = 9</em></li>
+                    <li><em>10 &times; 1 = 10</em></li>
+                    <li><em>10 &divide; 1 = 10</em></li>
+                    <li><em>10 &sup2; = 100</em></li>
+                    <li><em>&radic;10 = 3.1622776601683795</em></li>
                 </ol>
             </fieldset>
-        </section>
 
+        </form>
     </main>
 
     <!-- Footer -->
@@ -168,7 +142,7 @@
             </div>
 
             <div class="contact-email">
-                <p>Email us: <a href="mailto:aam105951@gu.edu.eg">aam105951@gu.edu.eg</a></p>
+                <p>Email us: <a href="mailto:info@gu.edu.eg">info@gu.edu.eg</a></p>
             </div>
 
             <div class="social-links">
@@ -178,7 +152,6 @@
             </div>
 
             <p>&copy; 2025 EduConnect. All rights reserved.</p>
-            <p>Last Updated: <time datetime="2025-11-27">November 27, 2025</time></p>
         </div>
     </footer>
 

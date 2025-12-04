@@ -4,9 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Result of your calculation.">
-    <meta name="keywords" content="calculator, result, math">
-    <meta name="author" content="Antigravity AI">
+    <meta name="description" content="Calculation Result Page">
     <title>Calculation Result - EduConnect</title>
     <link rel="stylesheet" href="../styles.css">
 </head>
@@ -32,14 +30,13 @@
                     <li><a href="student-dashboard.html">Student Dashboard</a></li>
                     <li><a href="registration.html">Registration</a></li>
                     <li><a href="contact.html">Contact Me</a></li>
-                    <li><a href="https://www.gu.edu.eg/" target="_blank" rel="noopener noreferrer">Galala University</a>
-                    </li>
+                    <li><a href="calculator.html">Calculator</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Breadcrumb -->
+    <!-- Breadcrumb (Not on Homepage) -->
     <nav aria-label="breadcrumb" class="breadcrumb">
         <div class="container">
             Home &gt; Calculator &gt; Result
@@ -47,33 +44,28 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="container text-center">
-
+    <main class="container">
         <h1>Calculation Result</h1>
 
         <section>
             <h2>Your Calculation:</h2>
-            <dl id="calc-details"
-                style="display: inline-block; text-align: left; border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+            <dl>
                 <dt>First Number</dt>
-                <dd id="res-num1">-</dd>
+                <dd id="res-num1">10</dd>
 
                 <dt>Operation</dt>
-                <dd id="res-op">-</dd>
+                <dd id="res-op">+</dd>
 
                 <dt>Second Number</dt>
-                <dd id="res-num2">-</dd>
+                <dd id="res-num2">1</dd>
 
-                <dt style="font-size: 1.2em; font-weight: bold; margin-top: 10px;">Result</dt>
-                <dd id="res-final" style="font-size: 1.5em; color: var(--secondary-color); font-weight: bold;">-</dd>
+                <dt>Result</dt>
+                <dd id="res-val"><em>11</em></dd>
             </dl>
         </section>
 
-        <div class="action-links" style="margin-top: 30px;">
-            <a href="calculator.html" class="button">Calculate Another</a>
-            <a href="../index.html" class="button">Return to Homepage</a>
-        </div>
-
+        <p><a href="calculator.html">Back to Calculator</a></p>
+        <p><a href="../index.html">Back to Homepage</a></p>
     </main>
 
     <!-- Footer -->
@@ -87,7 +79,7 @@
             </div>
 
             <div class="contact-email">
-                <p>Email us: <a href="mailto:aam105951@gu.edu.eg">aam105951@gu.edu.eg</a></p>
+                <p>Email us: <a href="mailto:info@gu.edu.eg">info@gu.edu.eg</a></p>
             </div>
 
             <div class="social-links">
@@ -100,69 +92,6 @@
             <p>Last Updated: <time datetime="2025-11-27">November 27, 2025</time></p>
         </div>
     </footer>
+</body>
 
-    <script>
-        // Script to perform calculation based on URL params
-        document.addEventListener('DOMContentLoaded', function () {
-            const params = new URLSearchParams(window.location.search);
-            const num1 = parseFloat(params.get('num1'));
-            const num2 = parseFloat(params.get('num2'));
-            const op = params.get('operation');
-
-            'Invalid Input';
-         = '?';
-
-       ium1)) {
-            {
-
-                res1 + (isNaN(num2) ? 0 : num2);
-                ymbol = +';
-                br
-
-                resu1 - (isNaN(num2) ? 0 : num2);
-                -';
-
-
-                result1 * (isNaN(num2) ? 1 : num2);
-        ×';
-
-
-                result = 1 / (isNaN(num2) ? 1 : num2);
-        ÷';
-
-                c
-                sult = Mh.pow(num1, (isNaN(num2) ? 1 : num2));
-        ^ ';
-
-                cas
-                lt = Math.sqrt(num1);
-        √';
-                ElementById('res-num2').parentElement.style.display = 'none'; // Hide second number for unary op
-                b
-
-                1 / 100;
-        % ';
-                docElementById('res-num2').parentElement.style.display = 'none';
-                ak;
-
-
-
-                ElementById('res-num1').textContent = num1;
-                ElementById('res-op').textContent = opSymbol;
-       isqrt' && op !== 'perc') {
-                ElementById('res-num2').textContent = num2;
-            } 
-        second number label and value for unary ops
-        document.querySelectorAll('#calc-details dd');
-            document.querySelectorAll('#calc-details dt');
-        t index 2(0 - based)
-            [2].styl.display = 'none';
-            s[2].sty.display = 'none';
-
-            ElementById('res-final').textContent = result;
-        })
-        ript >
-
-</body >
-
-</html >
+</html>
