@@ -782,32 +782,6 @@ main>* {
 /* Specific styling for calculator components to look good in grid */
 .calc-display input {
     font-size: 2rem;
-    text-align: right;
-    font-family: 'Courier New', Courier, monospace;
-    font-weight: bold;
-}
-
-.operation-group {
-    margin: 0 0 15px 0;
-}
-
-.operation-group:last-child {
-    margin-bottom: 0;
-}
-
-.calculator-form button {
-    width: 100%;
-    margin-bottom: 10px;
-}
-
-.calc-operations .operation-group {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.calc-operations button {
-    margin-bottom: 0;
     /* Let grid gap handle spacing */
 }
 
@@ -877,4 +851,15 @@ main>* {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border-width: 0;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+    0% {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
 }

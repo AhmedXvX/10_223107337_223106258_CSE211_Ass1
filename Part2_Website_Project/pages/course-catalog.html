@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse our extensive catalog of online courses.">
+    <meta name="keywords" content="courses, catalog, online learning, education">
+    <meta name="author" content="Antigravity AI">
+    <title>Course Catalog - EduConnect</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <h1>EduConnect</h1>
+                <p>Empowering Your Future</p>
+            </div>
+            <!-- Primary Navigation -->
+            <!--nav id="main-navigation" role="navigation"
+            Based on the W3 markup validation warning("Warning: The navigation role is unnecessary for element nav."), the role attribute is removed.
+            -->
+            <nav id="main-navigation">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="course-catalog.html">Course Catalog</a></li>
+                    <li><a href="student-dashboard.html">Student Dashboard</a></li>
+                    <li><a href="registration.html">Registration</a></li>
+                    <li><a href="contact.html">Contact Me</a></li>
+                    <li><a href="https://www.gu.edu.eg/" target="_blank" rel="noopener noreferrer">Galala University</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb">
+        <div class="container">
+            Home &gt; Course Catalog
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container catalog-grid">
+
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+            <h3>Filter Courses</h3>
+            <form action="#" method="get">
+                <fieldset>
+                    <legend>Category</legend>
+                    <label><input type="checkbox" name="cat" value="cse"> Computer Science</label>
+                    <label><input type="checkbox" name="cat" value="ds"> Data Science</label>
+                    <label><input type="checkbox" name="cat" value="biz"> Business</label>
+                    <label><input type="checkbox" name="cat" value="art"> Arts</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Level</legend>
+                    <label><input type="radio" name="level" value="beg"> Beginner</label>
+                    <label><input type="radio" name="level" value="int"> Intermediate</label>
+                    <label><input type="radio" name="level" value="adv"> Advanced</label>
+                </fieldset>
+
+                <label for="duration">Duration:</label>
+                <select id="duration" name="duration">
+                    <option value="any">Any</option>
+                    <option value="short">0-4 Weeks</option>
+                    <option value="med">4-12 Weeks</option>
+                    <option value="long">12+ Weeks</option>
+                </select>
+
+                <label for="rating">Min Rating:</label>
+                <input type="range" id="rating" name="rating" min="1" max="5" step="0.5">
+
+                <input type="submit" value="Apply Filters">
+            </form>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="content">
+
+            <div id="search-sort">
+                <form action="#" method="get"
+                    style="display: flex; justify-content: space-between; align-items: center;">
+                    <input type="text" placeholder="Search courses..." style="width: 60%;">
+                    <select name="sort">
+                        <option value="pop">Most Popular</option>
+                        <option value="new">Newest</option>
+                        <option value="price_low">Price: Low to High</option>
+                    </select>
+                </form>
+                <p>Showing 6 of 120 courses</p>
+            </div>
+
+            <section id="course-list">
+                <h2>Available Courses</h2>
+                <div class="grid-3">
+                    <!-- Course 1 -->
+                    <article class="course-card">
+                        <figure>
+                            <img src="../images/courses/cse_211_1.png" alt="Web Dev"
+                                style="width:100%; background:#ccc;">
+                            <figcaption><strong>CSE 211</strong> Web Programming</figcaption>
+                        </figure>
+                        <h3><a href="course-detail.html">CSE 211: <br>Web Programming</a></h3>
+                        <p>Master HTML, CSS, JS.</p>
+                        <dl>
+                            <dt>Instructor</dt>
+                            <dd>Prof. Samy Ghoniemy</dd>
+                            <dt>Duration</dt>
+                            <dd>15 Weeks</dd>
+                            <dt>Level</dt>
+                            <dd>Intermediate</dd>
+                            <dt>Price</dt>
+                            <dd>$89.99</dd>
+                        </dl>
+                        <div class="rating">★★★★★ (5.0)</div>
+                        <ul>
+                            <li>Frontend</li>
+                            <li>Backend</li>
+                        </ul>
+                        <a href="course-detail.html" class="button">View Details</a>
+                    </article>
+
+                    <!-- Course 2 -->
+                    <article class="course-card">
+                        <figure>
+                            <img src="../images/courses/course1.png" alt="Intro to CS"
+                                style="width:100%; background:#ccc;">
+                            <figcaption>Intro to CS</figcaption>
+                        </figure>
+                        <h3><a href="course-detail.html">Introduction to Computer Science</a></h3>
+                        <p>Learn the basics of programming.</p>
+                        <dl>
+                            <dt>Instructor</dt>
+                            <dd>Dr. Mohamed</dd>
+                            <dt>Duration</dt>
+                            <dd>8 Weeks</dd>
+                            <dt>Level</dt>
+                            <dd>Beginner</dd>
+                            <dt>Price</dt>
+                            <dd>$49.99</dd>
+                        </dl>
+                        <div class="rating">★★★★☆ (4.5)</div>
+                        <ul>
+                            <li>Python Basics</li>
+                            <li>Algorithms</li>
+                        </ul>
+                        <a href="course-detail.html" class="button">View Details</a>
+                    </article>
+
+                    <!-- Course 3 -->
+                    <article class="course-card">
+                        <figure>
+                            <img src="../images/courses/course2.png" alt="Data Science"
+                                style="width:100%; background:#ccc;">
+                            <figcaption>Data Science</figcaption>
+                        </figure>
+                        <h3><a href="course-detail.html">Data Science Fundamentals</a></h3>
+                        <p>Analyze data with Python.</p>
+                        <dl>
+                            <dt>Instructor</dt>
+                            <dd>Prof. Ali</dd>
+                            <dt>Duration</dt>
+                            <dd>10 Weeks</dd>
+                            <dt>Level</dt>
+                            <dd>Advanced</dd>
+                            <dt>Price</dt>
+                            <dd>$99.99</dd>
+                        </dl>
+                        <div class="rating">★★★★☆ (4.2)</div>
+                        <ul>
+                            <li>Pandas</li>
+                            <li>Machine Learning</li>
+                        </ul>
+                        <a href="course-detail.html" class="button">View Details</a>
+                    </article>
+
+                    <!-- Course 4 -->
+                    <article class="course-card">
+                        <figure>
+                            <img src="../images/courses/course3.png" alt="Business Strategy"
+                                style="width:100%; background:#ccc;">
+                            <figcaption>Business Strategy</figcaption>
+                        </figure>
+                        <h3><a href="course-detail.html">Business Strategy</a></h3>
+                        <p>Lead with confidence.</p>
+                        <dl>
+                            <dt>Instructor</dt>
+                            <dd>Omar Mohamed</dd>
+                            <dt>Duration</dt>
+                            <dd>4 Weeks</dd>
+                            <dt>Level</dt>
+                            <dd>Intermediate</dd>
+                            <dt>Price</dt>
+                            <dd>$49.99</dd>
+                        </dl>
+                        <div class="rating">★★★★★ (4.9)</div>
+                        <ul>
+                            <li>Leadership</li>
+                            <li>Management</li>
+                        </ul>
+                        <a href="course-detail.html" class="button">View Details</a>
+                    </article>
+
+                    <!-- Course 5 -->
+                    <article class="course-card">
+                        <figure>
+                            <img src="../images/courses/course4.png" alt="Graphic Design"
+                                style="width:100%; background:#ccc;">
+                            <figcaption>Graphic Design</figcaption>
+                        </figure>
+                        <h3><a href="course-detail.html">Graphic Design Essentials</a></h3>
+                        <p>Create stunning visuals.</p>
+                        <dl>
+                            <dt>Instructor</dt>
+                            <dd>Ali Mahdy</dd>
+                            <dt>Duration</dt>
+                            <dd>8 Weeks</dd>
+                            <dt>Level</dt>
+                            <dd>Beginner</dd>
+                            <dt>Price</dt>
+                            <dd>$59.99</dd>
+                        </dl>
+                        <div class="rating">★★★★☆ (4.6)</div>
+                        <ul>
+                            <li>Photoshop</li>
+                            <li>Illustrator</li>
+                        </ul>
+                        <a href="course-detail.html" class="button">View Details</a>
+                    </article>
+
+                    <!-- Course 6 -->
+                    <article class="course-card">
+                        <figure>
+                            <img src="../images/courses/course5.png" alt="Digital Marketing"
+                                style="width:100%; background:#ccc;">
+                            <figcaption>Digital Marketing</figcaption>
+                        </figure>
+                        <h3><a href="course-detail.html">Digital Marketing Mastery</a></h3>
+                        <p>Grow your brand online.</p>
+                        <dl>
+                            <dt>Instructor</dt>
+                            <dd>Sara Bassem</dd>
+                            <dt>Duration</dt>
+                            <dd>6 Weeks</dd>
+                            <dt>Level</dt>
+                            <dd>Beginner</dd>
+                            <dt>Price</dt>
+                            <dd>$39.99</dd>
+                        </dl>
+                        <div class="rating">★★★★☆ (4.8)</div>
+                        <ul>
+                            <li>SEO</li>
+                            <li>Social Media</li>
+                        </ul>
+                        <a href="course-detail.html" class="button">View Details</a>
+                    </article>
+
+                </div>
+            </section>
+
+            <section id="comparison">
+                <h3>Course Comparison</h3>
+                <table>
+                    <caption>Compare Top Courses</caption>
+                    <thead>
+                        <tr>
+                            <th>Course Name</th>
+                            <th>Price</th>
+                            <th>Duration</th>
+                            <th>Level</th>
+                            <th>Rating</th>
+                            <th>Enrollment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Web Programming</td>
+                            <td>$89.99</td>
+                            <td>15 Weeks</td>
+                            <td>Intermediate</td>
+                            <td>5.0</td>
+                            <td>Waitlist</td>
+                        </tr>
+                        <tr>
+                            <td>Intro to CS</td>
+                            <td>$49.99</td>
+                            <td rowspan="2">8 Weeks</td> <!-- Rowspan example -->
+                            <td>Beginner</td>
+                            <td>4.5</td>
+                            <td>Open</td>
+                        </tr>
+                        <tr>
+                            <td>Graphic Design</td>
+                            <td>$59.99</td>
+                            <!-- Duration merged -->
+                            <td>Beginner</td>
+                            <td>4.6</td>
+                            <td>Open</td>
+                        </tr>
+                        <tr>
+                            <td>Data Science</td>
+                            <td>$99.99</td>
+                            <td>10 Weeks</td>
+                            <td>Advanced</td>
+                            <td>4.2</td>
+                            <td>Waitlist</td>
+                        </tr>
+                        <tr>
+                            <td colspan="6" style="text-align:center;">More courses coming soon!</td>
+                            <!-- Colspan example -->
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="about.html">About Us</a> |
+                <a href="contact.html">Contact</a> |
+                <a href="#">Privacy Policy</a> |
+                <a href="#">Terms of Service</a>
+            </div>
+
+            <div class="contact-email">
+                <p>Email us: <a href="mailto:aam105951@gu.edu.eg">aam105951@gu.edu.eg</a></p>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.twitter.com" target="_blank" rel="noopener">Twitter</a>
+            </div>
+
+            <p>&copy; 2025 EduConnect. All rights reserved.</p>
+            <p>Last Updated: <time datetime="2025-11-27">November 27, 2025</time></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
